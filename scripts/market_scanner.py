@@ -1,10 +1,16 @@
 import sys
 import json
+import pathlib
+import yaml
 import yfinance as tf
 import pandas as pd
 
-# Define the tight watchlist of highly liquid assets you want to day/swing trade
-WATCHLIST = ["SPY", "QQQ", "IWM", "AAPL", "NVDA", "TSLA", "AMD"]
+_TICKERS_FILE = pathlib.Path(__file__).parent.parent / "tickers.yaml"
+
+def _load_watchlist():
+    with open(_TICKERS_FILE) as f:
+        data = yaml.safe_load(f)
+    return data["stocks"]
 
 def _rsi(series, length=14):
     delta = series.diff()
@@ -89,7 +95,7 @@ def analyze_ticker(ticker):
 
 def main():
     all_signals = []
-    for ticker in WATCHLIST:
+    for ticker in _load_watchlist():
         signals = analyze_ticker(ticker)
         if signals:
             all_signals.extend(signals)
