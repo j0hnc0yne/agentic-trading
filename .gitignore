@@ -1,3 +1,7 @@
 memory.json
 journal/*
 .venv
+tickers.yaml
+logs/
+HALT
+r.tar
