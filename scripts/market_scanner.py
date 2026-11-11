@@ -56,7 +56,7 @@ def analyze_ticker(ticker):
                 "current_price": round(current_price, 2),
                 "limit_price": round(current_price * 1.001, 2),  # Tiny premium to ensure limit fill
                 "stop_loss": round(current_price * 0.985, 2),    # 1.5% Stop
-                "target": round(current_price * 1.03, 2),        # 3.0% Target (1:2 Risk/Reward)
+                "target": round(current_price * 1.035, 2),       # 3.5% Target (>=1:2 R:R measured from the limit price)
                 "reason": f"RSI is extremely oversold at {round(rsi, 1)} on the 15m chart."
             })
             
